@@ -169,7 +169,7 @@ Instalación en modo desarrollo: `pip install -e .`. Build del ejecutable: `.\sc
 
 ## Ejecución de pruebas
 
-Ejecutar `python -m pytest` desde la raíz del repositorio. Resultado verificado en Python 3.12: 112 pruebas pasando y 1 omitida (la omitida requiere una instancia real de OpenCode).
+Ejecutar `python -m pytest` desde la raíz del repositorio. Resultado verificado en Python 3.12: 113 pruebas pasando y 1 omitida (la omitida requiere una instancia real de OpenCode).
 
 ## Compilación del instalador
 
@@ -206,4 +206,6 @@ Fase 2 (rediseño integral): esqueleto funcional con integración OpenCode, visu
 
 ## Licencia
 
-Pendiente de decidir.
+MIT. Copyright (c) 2026 kibyszaarondeveloper. Consulte el archivo [LICENSE](LICENSE).
+
+Las dependencias conservan sus propias licencias (PySide6 LGPL-3.0 o GPL, pyqtgraph y QtAwesome MIT, httpx BSD-3-Clause, cryptography Apache-2.0 o BSD-3).

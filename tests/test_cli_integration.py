@@ -44,6 +44,7 @@ def test_cli_list_sessions_maps_export(monkeypatch) -> None:
         raise AssertionError(args)
 
     monkeypatch.setattr("devpulse.integrations.opencode.cli_integration.subprocess.run", fake_run)
+    monkeypatch.setattr(OpenCodeCliIntegration, "_executable", lambda self: "opencode")
     integration = OpenCodeCliIntegration(working_directory="C:\\repo")
     sessions = integration.list_sessions(integration.detect_instances()[0])
     assert len(sessions) == 1
@@ -62,5 +63,6 @@ def test_cli_active_session_is_latest(monkeypatch) -> None:
         return _completed(json.dumps(session_list))
 
     monkeypatch.setattr("devpulse.integrations.opencode.cli_integration.subprocess.run", fake_run)
+    monkeypatch.setattr(OpenCodeCliIntegration, "_executable", lambda self: "opencode")
     integration = OpenCodeCliIntegration(working_directory="C:\\repo")
     assert integration.get_active_session_ids(integration.detect_instances()[0]) == {"ses_new"}

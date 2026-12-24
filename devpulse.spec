@@ -7,7 +7,9 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 project_root = SPECPATH
 
-datas = collect_data_files("pyqtgraph") + collect_data_files("qtawesome")
+datas = collect_data_files("pyqtgraph") + collect_data_files("qtawesome") + [
+    (os.path.join(project_root, "LICENSE"), "."),
+]
 hiddenimports = collect_submodules(
     "pyqtgraph",
     filter=lambda name: ".examples" not in name and ".opengl" not in name,

@@ -9,7 +9,7 @@
 - Sin cuentas, nube ni sincronización en v1.
 
 ## Estado actual
-Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en curso, Spec 007 disposición bento grid implementada en el panel expandido y en el compacto, Spec 008 paleta sobria gris azulado, beige y azul implementada, Spec 009 refinamiento visual de la cuadrícula y barra superior implementada). Rediseño visual Dark Premium + Neon Accents: paleta centralizada actualizada, QSS reorganizado por secciones, fondos de QLabel corregidos, componentes pulidos, indicador compacto convertido a anillo, botones con variantes y estados, dashboard reestructurado con visión general de cuatro indicadores, analítica temporal con vistas Contexto/Tokens/Actividad, información de sesión ampliada, historial global, diagnóstico con procedencia, recomendaciones como bloques con severidad, textos unificados en español. Gráfico de evolución con eje temporal real, estadísticas del periodo, tooltip, estado vacío y anillo con umbrales 70 % / 85 % (Spec 010). Versión 1.0.0 preparada: empaquetado PyInstaller en modo carpeta, instalador Inno Setup, actualización verificada por SHA-256. 112 pruebas pasando, 1 omitida (Python 3.12).
+Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en curso, Spec 007 disposición bento grid implementada en el panel expandido y en el compacto, Spec 008 paleta sobria gris azulado, beige y azul implementada, Spec 009 refinamiento visual de la cuadrícula y barra superior implementada). Rediseño visual Dark Premium + Neon Accents: paleta centralizada actualizada, QSS reorganizado por secciones, fondos de QLabel corregidos, componentes pulidos, indicador compacto convertido a anillo, botones con variantes y estados, dashboard reestructurado con visión general de cuatro indicadores, analítica temporal con vistas Contexto/Tokens/Actividad, información de sesión ampliada, historial global, diagnóstico con procedencia, recomendaciones como bloques con severidad, textos unificados en español. Gráfico de evolución con eje temporal real, estadísticas del periodo, tooltip, estado vacío y anillo con umbrales 70 % / 85 % (Spec 010). Versión 1.0.0 preparada: empaquetado PyInstaller en modo carpeta, instalador Inno Setup, actualización verificada por SHA-256. 113 pruebas pasando, 1 omitida (Python 3.12).
 
 ## Logros verificados
 - Entorno inspeccionado.
@@ -33,7 +33,7 @@ Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en
 1. Compilar `devpulse-installer.iss` con Inno Setup 6 y probar instalar, actualizar y desinstalar.
 2. Publicar el tag `v1.0.0` (solo tras confirmación) y comprobar el workflow de release.
 3. Validar la integración real con OpenCode en Windows y el modo compacto/expandido con datos reales.
-4. Decidir la licencia antes de publicar el repositorio como release público.
+4. Publicar la licencia MIT en el próximo commit (ya preparada) y decidir si se reemplaza el tag `v1.0.0`.
 5. Diseñar mecanismo seguro para credenciales de OpenCode Console.
 6. Investigar cuota restante/reset (API o consola web).
 

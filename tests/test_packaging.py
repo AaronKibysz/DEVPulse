@@ -29,7 +29,12 @@ def test_installer_uses_version_define_and_build_folder() -> None:
     text = _read("devpulse-installer.iss")
     assert "#define MyAppVersion" in text
     assert 'Source: "dist\\DevPulse\\*"' in text
-    assert "LicenseFile" not in text
+    assert "LicenseFile=LICENSE" in text
+
+
+def test_license_is_mit_and_matches_pyproject() -> None:
+    assert _read("LICENSE").startswith("MIT License\n\nCopyright (c) 2026 kibyszaarondeveloper")
+    assert 'license = "MIT"' in _read("pyproject.toml")
 
 
 def test_spec_builds_folder_distribution() -> None:

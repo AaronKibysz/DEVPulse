@@ -172,10 +172,10 @@
 - [x] `pyproject.toml` válido; `pip install -e .` verificado en Python 3.12.
 - [x] Ejecutable PyInstaller en modo carpeta (`dist\DevPulse\DevPulse.exe`) generado y arrancado.
 - [x] Chequeo de actualizaciones en segundo plano con descarga verificada por SHA-256.
-- [x] Pruebas: 112 pasando, 1 omitida (Python 3.12).
+- [x] Pruebas: 113 pasando, 1 omitida (Python 3.12).
 - [x] Workflow de release revisado (sintaxis YAML verificada) y con comprobación tag/versión.
 - [ ] Compilar `devpulse-installer.iss` con Inno Setup 6 (no compilado localmente).
 - [ ] Probar en Windows: instalar, actualizar sobre una versión anterior y desinstalar.
 - [ ] Publicar el tag `v1.0.0` y comprobar el release en GitHub.
-- [ ] Decidir licencia (`README.md`, sección Licencia).
+- [x] Licencia MIT (`LICENSE`, copyright kibyszaarondeveloper), incluida en el instalador, el ZIP portable y `pyproject.toml`.
 - [ ] Especificación formal de instalación y actualización (AGENTS.md exige spec previa; esta funcionalidad se implementó sin ella).
