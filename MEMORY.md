@@ -32,9 +32,10 @@ Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en
 ## Próximos pasos
 1. Validar la integración real en Windows.
 2. Probar modo compacto/expandido y bandeja del sistema.
-3. Evaluar empaquetado con PyInstaller.
-4. Diseñar mecanismo seguro para credenciales de OpenCode Console.
-5. Investigar cuota restante/reset (API o consola web).
+3. Empaquetado con PyInstaller y script de Inno Setup (`devpulse-installer.iss`).
+4. Autoactualización desde GitHub Releases (`src/devpulse/updater.py`, `.github/workflows/release.yml`).
+5. Diseñar mecanismo seguro para credenciales de OpenCode Console.
+6. Investigar cuota restante/reset (API o consola web).
 
 ## Archivos clave
 - `AGENTS.md`
@@ -49,7 +50,7 @@ Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en
 - Detección de múltiples instancias no verificada.
 
 ## Última actualización
-2026-12-24: Spec 007 implementada (cuadrícula bento, historial y diagnóstico bajo demanda, compacto en bloques). Tamaño expandido por defecto 820×640 (mínimo 800 de ancho). Uniformidad visual aplicada (tokens en theme.py, Segoe UI, iconos corregidos). Spec 008 (paleta sobria gris azulado, beige y azul) implementada y predeterminada en instalaciones nuevas; los temas neon y clásico siguen disponibles. Spec 009 aplicada: barra superior rediseñada, cabeceras de sección uniformes, cuota y acciones con estilo secundario. Pruebas: 69 passed, 1 skipped. Las capturas válidas requieren la plataforma Windows; en `QT_QPA_PLATFORM=offscreen` no hay Segoe UI y la tipografía no es representativa.
+2026-12-24: Spec 010 implementada (gráfico de evolución con eje temporal real, umbrales 70 % / 85 %, coste "No disponible", 14 pruebas nuevas). Total: 82 passed, 1 skipped. Se agregó versión centralizada (`src/devpulse/version.py`), módulo de autoactualización desde GitHub (`src/devpulse/updater.py`), workflow de GitHub Actions para releases automáticos (`.github/workflows/release.yml`), script de Inno Setup (`devpulse-installer.iss`), y se corrigió `scripts/run_devpulse.ps1` (path hardcodeado).
 
 ## Rediseño integral (Etapa 1-2 parcial)
 

@@ -1,6 +1,6 @@
 [project]
 name = "devpulse"
-version = "0.1.0"
+version = "attr: devpulse.version.__version__"
 description = "Desktop widget for monitoring OpenCode usage."
 requires-python = ">=3.11"
 dependencies = [
@@ -18,6 +18,9 @@ devpulse = "devpulse.main:main"
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+version = "attr: devpulse.version.__version__"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
@@ -25,3 +28,6 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 markers = ["integration: requires a real OpenCode instance"]
+
+[tool.setuptools.package-data]
+devpulse = ["resources/fonts/*.ttf"]

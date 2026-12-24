@@ -93,7 +93,35 @@ La plataforma objetivo inicial es Windows.
 
 ## Instalación
 
-Pendiente. No hay instalador ni paquete disponible todavía.
+### Desde el código fuente (desarrollo)
+
+```powershell
+# Clonar el repositorio
+git clone https://github.com/AaronKibysz/DEVPulse.git
+cd DEVPulse
+
+# Crear entorno virtual e instalar dependencias
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+
+# Ejecutar
+.\scripts\run_devpulse.ps1
+```
+
+### Desde el instalador de Windows (release)
+
+1. Descargue el último release desde [GitHub Releases](https://github.com/AaronKibysz/DEVPulse/releases).
+2. Ejecute el instalador `.exe` o extraiga el ZIP y ejecute `DevPulse.exe`.
+3. La aplicación se instalará en `%LOCALAPPDATA%\Programs\DevPulse` (o `%USERPROFILE%\DevPulse` sin privilegios de administrador).
+
+### Actualización automática
+
+Al iniciar, DevPulse consulta GitHub Releases y, si hay una versión nueva, muestra un aviso con un enlace a la página de descargas. El usuario decide cuándo actualizar; no se realizan cambios silenciosos.
+
+Para publicar una nueva versión, cree un tag anotado (ej. `git tag v0.2.0` y `git push --tags`). GitHub Actions construirá automáticamente el instalador y publicará el release.
+
+## Ejecución de pruebas
 
 ## Configuración
 
@@ -121,7 +149,7 @@ Pendiente de verificar. Se documentarán cuando exista el proyecto ejecutable.
 
 ## Ejecución de pruebas
 
-Verificado parcialmente. Ejecutar `pytest` desde la raíz del repositorio. Resultado actual: 69 pruebas pasando y 1 omitida.
+Verificado parcialmente. Ejecutar `pytest` desde la raíz del repositorio. Resultado actual: 82 pruebas pasando y 1 omitida.
 
 ## Compilación del instalador
 
