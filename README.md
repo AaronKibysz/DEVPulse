@@ -121,7 +121,7 @@ Pendiente de verificar. Se documentarán cuando exista el proyecto ejecutable.
 
 ## Ejecución de pruebas
 
-Verificado parcialmente. Ejecutar `pytest` desde la raíz del repositorio. Resultado actual: 40 pruebas pasando y 1 omitida.
+Verificado parcialmente. Ejecutar `pytest` desde la raíz del repositorio. Resultado actual: 69 pruebas pasando y 1 omitida.
 
 ## Compilación del instalador
 

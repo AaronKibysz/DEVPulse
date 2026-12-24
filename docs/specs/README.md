@@ -36,3 +36,9 @@ docs/specs/
 - Spec 002: Visualización avanzada — implementada.
 - Spec 003: Formato discreto, tamaño reducido y gráficos modernos — aprobada (`003-formato-discreto-widget/`).
 - Spec 004: Refinamiento visual y mejora de UI/UX — aprobada (`004-refinamiento-visual/`).
+- Spec 005: Rediseño visual integral Dark Premium + Neon Accents — borrador (`005-rediseño-visual-dark-premium/`), pendiente de aprobación.
+- Spec 006: Centro de monitorización de sesiones de programación con IA — aprobada (`006-centro-monitorizacion-sesiones/`).
+- Spec 007: Disposición bento grid del panel principal — aprobada, en implementación (`007-disposicion-bento-grid/`). Sustituye la disposición del panel expandido de la Spec 005.
+- Spec 008: Paleta sobria (gris azulado, beige y azul) — aprobada, implementada (`008-paleta-sobria/`). Complementa la Spec 005 sin sustituir los temas neon y clásico.
+- Spec 009: Refinamiento visual de la cuadrícula, barra superior y componentes — aprobada, en implementación (`009-refinamiento-visual-cuadricula/`). Refina la presentación de la Spec 007 sin cambiar su concepto.
+- Spec 010: Gráfico de evolución y métricas principales — aprobada, implementada (`010-grafico-evolucion-metricas-principales/`). Eje temporal con fechas reales, estadísticas del periodo, tooltip, estado vacío, anillo con umbrales 70 % / 85 % y textos «No disponible».

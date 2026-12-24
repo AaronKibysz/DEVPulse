@@ -39,3 +39,10 @@ def context_trend_points(samples: List[MetricSample]) -> List[Tuple[float, float
         for sample in samples
         if sample.context_percentage is not None
     ]
+
+
+def context_series_stats(points: List[Tuple[float, float]]) -> Optional[Tuple[float, float, float]]:
+    if not points:
+        return None
+    values = [value for _timestamp, value in points]
+    return values[-1], sum(values) / len(values), max(values)

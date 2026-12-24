@@ -1,8 +1,10 @@
 import time
 
 from PySide6.QtCore import Qt, QRectF, QTimer
-from PySide6.QtGui import QColor, QFont, QPainter, QPen, QRadialGradient, QConicalGradient
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QWidget
+
+from devpulse.ui.theme import COLORS
 
 
 class PieChartWidget(QWidget):
@@ -11,9 +13,9 @@ class PieChartWidget(QWidget):
         self._used = 0
         self._limit = 0
         self._title = "Context"
-        self._used_color = QColor("#2563eb")
-        self._free_color = QColor("#94a3b8")
-        self._text_color = QColor("#111827")
+        self._used_color = QColor(COLORS["violet"])
+        self._free_color = QColor(COLORS["bg_elevated"])
+        self._text_color = QColor(COLORS["text_primary"])
 
         # Animated display values
         self._display_used = 0.0
@@ -29,7 +31,7 @@ class PieChartWidget(QWidget):
         self._anim_timer.setInterval(16)
         self._anim_timer.timeout.connect(self._step_animation)
 
-        self.setMinimumHeight(100)
+        self.setMinimumSize(100, 100)
 
     def set_values(self, used: int | None, limit: int | None) -> None:
         self._target_used = float(max(used or 0, 0))
@@ -58,7 +60,6 @@ class PieChartWidget(QWidget):
             t = 1.0
             self._animating = False
             self._anim_timer.stop()
-        # ease out cubic
         ease = 1.0 - (1.0 - t) ** 3
         self._display_used = self._anim_from_used + (self._target_used - self._anim_from_used) * ease
         self._display_limit = self._anim_from_limit + (self._target_limit - self._anim_from_limit) * ease
@@ -68,9 +69,9 @@ class PieChartWidget(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
         rect = self.rect()
-        painter.fillRect(rect, self.palette().window())
+        painter.fillRect(rect, Qt.transparent)
 
-        diameter = min(rect.width(), rect.height()) - 20
+        diameter = min(rect.width(), rect.height()) - 16
         if diameter < 20:
             painter.end()
             return
@@ -84,50 +85,33 @@ class PieChartWidget(QWidget):
         used = self._display_used
         limit = self._display_limit
 
-        # Glow for neon: draw a soft outer ring
-        glow_color = QColor(self._used_color)
-        glow_color.setAlpha(60)
-        painter.setPen(QPen(glow_color, 6))
+        # Background ring
+        pen = QPen(self._free_color, max(6, diameter // 12))
+        pen.setCapStyle(Qt.RoundCap)
+        painter.setPen(pen)
         painter.setBrush(Qt.NoBrush)
-        painter.drawEllipse(pie_rect.adjusted(-2, -2, 2, 2))
+        painter.drawArc(pie_rect, 0, 360 * 16)
 
+        # Progress arc
         if limit > 0:
-            used_angle = int(360 * 16 * used / limit)
-            free_angle = 360 * 16 - used_angle
-            # Used slice with conical gradient
-            grad = QConicalGradient(pie_rect.center(), 90)
-            grad.setColorAt(0.0, self._used_color)
-            grad.setColorAt(1.0, QColor(self._used_color).darker(140))
-            painter.setPen(Qt.NoPen)
-            painter.setBrush(grad)
-            painter.drawPie(pie_rect, 90 * 16, -used_angle)
-            # Free slice
-            painter.setBrush(self._free_color)
-            painter.drawPie(pie_rect, 90 * 16 - used_angle, -free_angle)
-            percentage = (used / limit) * 100 if limit else 0.0
+            ratio = max(0.0, min(1.0, used / limit))
+            span = int(360 * 16 * ratio)
+            pen = QPen(self._used_color, max(6, diameter // 12))
+            pen.setCapStyle(Qt.RoundCap)
+            painter.setPen(pen)
+            painter.drawArc(pie_rect, 90 * 16, -span)
+            percentage = ratio * 100
             text = f"{percentage:.1f}%"
         else:
-            painter.setPen(Qt.NoPen)
-            painter.setBrush(self._free_color)
-            painter.drawPie(pie_rect, 0, 360 * 16)
             text = "n/a"
 
-        # Inner highlight ring
-        inner = pie_rect.adjusted(6, 6, -6, -6)
-        painter.setPen(QPen(QColor(255, 255, 255, 40), 1))
-        painter.setBrush(Qt.NoBrush)
-        painter.drawEllipse(inner)
-
+        # Center text
         painter.setPen(QPen(self._text_color))
         font = QFont()
         font.setBold(True)
-        font.setPointSize(10)
+        font.setPointSize(max(10, diameter // 8))
         painter.setFont(font)
-        painter.drawText(rect, Qt.AlignCenter, text)
+        text_rect = QRectF(rect.left(), rect.top(), rect.width(), rect.height())
+        painter.drawText(text_rect, Qt.AlignCenter, text)
 
-        painter.setPen(QPen(self._text_color))
-        small_font = QFont()
-        small_font.setPointSize(8)
-        painter.setFont(small_font)
-        painter.drawText(rect.adjusted(0, diameter // 2 + 16, 0, 0), Qt.AlignHCenter, self._title)
         painter.end()

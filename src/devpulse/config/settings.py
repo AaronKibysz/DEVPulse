@@ -20,9 +20,9 @@ class Settings:
     cache_sensitive_data: bool = True
     sensitive_logs_authorized: bool = False
     sensitive_log_pin_hash: Optional[str] = None
-    theme_mode: str = "neon"
-    accent_color: str = "#ff00ff"
-    glow_strength: str = "strong"
+    theme_mode: str = "sober"
+    accent_color: str = "#A855F7"
+    glow_strength: str = "subtle"
     font_size: str = "medium"
     reduce_motion: bool = False
 

@@ -9,7 +9,7 @@
 - Sin cuentas, nube ni sincronización en v1.
 
 ## Estado actual
-Fase 1 avanzada. Validación real con OpenCode ejecutada correctamente. Visualización avanzada, fuente CLI, tema neon/clásico, rediseño de interfaz, animaciones sutiles, accesibilidad básica, formato discreto (Spec 003), contexto en CLI y uso del servicio implementados. 31 pruebas pasando, 1 omitida.
+Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en curso, Spec 007 disposición bento grid implementada en el panel expandido y en el compacto, Spec 008 paleta sobria gris azulado, beige y azul implementada, Spec 009 refinamiento visual de la cuadrícula y barra superior implementada). Rediseño visual Dark Premium + Neon Accents: paleta centralizada actualizada, QSS reorganizado por secciones, fondos de QLabel corregidos, componentes pulidos, indicador compacto convertido a anillo, botones con variantes y estados, dashboard reestructurado con visión general de cuatro indicadores, analítica temporal con vistas Contexto/Tokens/Actividad, información de sesión ampliada, historial global, diagnóstico con procedencia, recomendaciones como bloques con severidad, textos unificados en español. Gráfico de evolución con eje temporal real, estadísticas del periodo, tooltip, estado vacío y anillo con umbrales 70 % / 85 % (Spec 010). 69 pruebas pasando, 1 omitida.
 
 ## Logros verificados
 - Entorno inspeccionado.
@@ -49,7 +49,7 @@ Fase 1 avanzada. Validación real con OpenCode ejecutada correctamente. Visualiz
 - Detección de múltiples instancias no verificada.
 
 ## Última actualización
-2026-11-03: iteraciones visuales finalizadas; modo compacto sin superposicion, modo extendido restaurado con scroll, paleta nueva, traducciones, optimizaciones; pruebas 40 passed, 1 skipped.
+2026-12-24: Spec 007 implementada (cuadrícula bento, historial y diagnóstico bajo demanda, compacto en bloques). Tamaño expandido por defecto 820×640 (mínimo 800 de ancho). Uniformidad visual aplicada (tokens en theme.py, Segoe UI, iconos corregidos). Spec 008 (paleta sobria gris azulado, beige y azul) implementada y predeterminada en instalaciones nuevas; los temas neon y clásico siguen disponibles. Spec 009 aplicada: barra superior rediseñada, cabeceras de sección uniformes, cuota y acciones con estilo secundario. Pruebas: 69 passed, 1 skipped. Las capturas válidas requieren la plataforma Windows; en `QT_QPA_PLATFORM=offscreen` no hay Segoe UI y la tipografía no es representativa.
 
 ## Rediseño integral (Etapa 1-2 parcial)
 

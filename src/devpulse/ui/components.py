@@ -2,7 +2,7 @@ from PySide6.QtCore import Qt, QRectF, QPropertyAnimation, QEasingCurve
 from PySide6.QtGui import QPainter, QColor, QFont, QPen, QBrush, QLinearGradient, QConicalGradient
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QProgressBar
 
-from devpulse.ui.theme import COLORS, get_color
+from devpulse.ui.theme import CARD_MARGINS, COLORS, get_color, text_css
 
 
 class SectionHeader(QWidget):
@@ -21,9 +21,12 @@ class SectionHeader(QWidget):
                 icon_label.setStyleSheet(f"color: {COLORS['violet']}; font-size: 16px;")
             layout.addWidget(icon_label)
         title_label = QLabel(title)
-        title_label.setStyleSheet(f"color: {COLORS['text_primary']}; font-size: 14px; font-weight: 600;")
+        title_label.setStyleSheet(text_css("title"))
         layout.addWidget(title_label)
         layout.addStretch(1)
+
+    def add_action(self, widget: QWidget) -> None:
+        self.layout().addWidget(widget)
 
 
 class MetricCard(QFrame):
@@ -31,7 +34,7 @@ class MetricCard(QFrame):
         super().__init__(parent)
         self.setProperty("card", True)
         self._layout = QVBoxLayout(self)
-        self._layout.setContentsMargins(12, 12, 12, 12)
+        self._layout.setContentsMargins(*CARD_MARGINS)
         self._layout.setSpacing(6)
         if title:
             header = SectionHeader(title)
@@ -87,12 +90,13 @@ class ContextProgress(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
         rect = self.rect()
-        painter.fillRect(rect, QColor(COLORS["bg_card"]))
+        painter.fillRect(rect, Qt.transparent)
 
         diameter = min(rect.width(), rect.height()) - 20
         if diameter < 20:
             painter.end()
             return
+
         pie_rect = QRectF(
             (rect.width() - diameter) / 2,
             (rect.height() - diameter) / 2,
@@ -100,7 +104,7 @@ class ContextProgress(QWidget):
             diameter,
         )
 
-        # Background ring
+        # Background ring:
         pen = QPen(self._bg, 12)
         pen.setCapStyle(Qt.RoundCap)
         painter.setPen(pen)
@@ -122,7 +126,7 @@ class ContextProgress(QWidget):
         font.setPointSize(14)
         painter.setFont(font)
         text_rect = QRectF(rect.left(), rect.top(), rect.width(), rect.height() - 12)
-        painter.drawText(text_rect, Qt.AlignCenter, f"{self._value:.0f}%")
+        painter.drawText(text_rect, Qt.AlignCenter, f"{self._value:.1f}%")
 
         # Label
         small_font = QFont()
@@ -138,28 +142,28 @@ class QuotaCard(QFrame):
         super().__init__(parent)
         self.setProperty("card", True)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setContentsMargins(*CARD_MARGINS)
         layout.setSpacing(8)
-        self.title = QLabel("Cuota de uso")
-        self.title.setStyleSheet(f"color: {COLORS['text_primary']}; font-size: 14px; font-weight: 600;")
+        self.title = SectionHeader("Cuota de uso", "fa5s.tachometer-alt")
         layout.addWidget(self.title)
         self.bar = QProgressBar()
         self.bar.setRange(0, 100)
         self.bar.setValue(0)
-        self.bar.setTextVisible(True)
+        self.bar.setTextVisible(False)
+        self.bar.setFixedHeight(8)
         layout.addWidget(self.bar)
         self.remaining_label = QLabel("Restante: -")
         self.renewal_label = QLabel("Renovación: -")
         self.status_label = QLabel("Estado: -")
         for lbl in (self.remaining_label, self.renewal_label, self.status_label):
-            lbl.setStyleSheet(f"color: {COLORS['text_secondary']}; font-size: 11px;")
+            lbl.setStyleSheet(text_css("caption"))
             layout.addWidget(lbl)
         layout.addStretch(1)
 
     def set_remaining(self, percent: int | None) -> None:
         if percent is None:
             self.bar.setValue(0)
-            self.remaining_label.setText("Restante: n/a")
+            self.remaining_label.setText("Restante: No disponible")
             return
         self.bar.setValue(percent)
         self.remaining_label.setText(f"Restante: {percent}%")
@@ -188,25 +192,25 @@ class ContextSummary(QWidget):
         self.rem_label = QLabel("Restantes: -")
         self.avail_label = QLabel("Disponible: -")
         for lbl in (self.used_label, self.cap_label, self.rem_label, self.avail_label):
-            lbl.setStyleSheet(f"color: {COLORS['text_secondary']}; font-size: 12px;")
+            lbl.setStyleSheet(text_css("caption"))
             layout.addWidget(lbl)
 
     def update_values(self, used: int | None, limit: int | None, percentage: float | None) -> None:
         if used is None:
-            self.used_label.setText("Tokens usados: n/a")
-            self.cap_label.setText("Capacidad: n/a")
-            self.rem_label.setText("Restantes: n/a")
-            self.avail_label.setText("Disponible: n/a")
+            self.used_label.setText("Tokens usados: No disponible")
+            self.cap_label.setText("Capacidad: No disponible")
+            self.rem_label.setText("Restantes: No disponible")
+            self.avail_label.setText("Disponible: No disponible")
             return
         self.used_label.setText(f"Tokens usados: {used:,}")
         if limit:
             self.cap_label.setText(f"Capacidad: {limit:,}")
             self.rem_label.setText(f"Restantes: {max(limit - used, 0):,}")
             if percentage is None:
-                self.avail_label.setText("Disponible: n/a")
+                self.avail_label.setText("Disponible: No disponible")
             else:
                 self.avail_label.setText(f"Disponible: {max(0.0, 100.0 - percentage):.1f}%")
         else:
-            self.cap_label.setText("Capacidad: n/a")
-            self.rem_label.setText("Restantes: n/a")
-            self.avail_label.setText("Disponible: n/a")
+            self.cap_label.setText("Capacidad: No disponible")
+            self.rem_label.setText("Restantes: No disponible")
+            self.avail_label.setText("Disponible: No disponible")

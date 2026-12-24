@@ -116,3 +116,52 @@
 - [x] Etapa 5 completa: dialogo de config con iconos, boton Console (opcional) conectado, tray icon con QtAwesome, alias usage_page_button.
 - [x] Etapa 6: validacion y tests (40 passed, 1 skipped); correccion de _apply_glow_effects (AttributeError).
 - [x] Ajustes visuales iterativos: modo compacto sin superposicion, modo extendido restaurado con scroll, paleta nueva, traducciones, optimizaciones.
+
+## Fase 2 — Spec 006 Centro de monitorización (en progreso)
+
+- [x] Crear Spec 006 y plan técnico.
+- [x] Aprobar especificación (defaults aprobados).
+- [x] Visión general: cuatro indicadores principales.
+- [x] Información de sesión ampliada (modelo, ID).
+- [x] Tokens: distribución y evolución (gráfico de tokens reactivado).
+- [x] Analítica temporal: vistas Contexto/Tokens/Actividad.
+- [x] Diagnóstico con procedencia de datos.
+- [x] Historial global (sección colapsable).
+- [ ] Velocidad y proyección (P2/P3).
+- [ ] Costos detallados (P3).
+- [ ] Validación final.
+
+## Fase 2 — Spec 009 Refinamiento visual de la cuadrícula (en implementación)
+
+- [x] Crear Spec 009, plan técnico y aprobar especificación.
+- [x] Barra superior rediseñada, cabeceras uniformes, cuota y acciones con estilo secundario.
+- [x] Pruebas de uniformidad (4 nuevas).
+- [ ] Modo compacto con cabeceras (decidir). Revisión visual en Windows con datos reales.
+
+## Fase 2 — Spec 007 Disposición bento grid (en implementación)
+
+- [x] Crear Spec 007, plan técnico y aprobar especificación.
+- [x] Cuadrícula bento del panel expandido y bloques de contexto/cuota, costo, tokens, tendencia, sesión/proyecto y recomendaciones.
+- [x] Historial global y diagnóstico ocultos por defecto, accesibles desde controles.
+- [x] Modo compacto en bloques (contexto, tokens, cuota y estado).
+- [x] Tamaño por defecto expandido ampliado a 820×640 (documentado en la spec).
+- [x] Pruebas de disposición (7 nuevas).
+- [ ] Revisión visual en Windows y revisión en tamaños intermedios (ver `docs/specs/007-disposicion-bento-grid/tasks.md`).
+
+## Fase 2 — Spec 005 Rediseño visual integral (en progreso)
+
+- [x] Crear Spec 005 y plan técnico.
+- [x] Aprobar especificación (defaults aprobados).
+- [x] Actualizar paleta Dark Premium y tokens.
+- [x] Corregir QSS (fondos, duplicados, variantes, estados).
+- [x] Pulir componentes reutilizables.
+- [x] Convertir indicador compacto a anillo.
+- [x] Activar gráficos en dashboard.
+- [x] Modernizar recomendaciones (bloques con severidad).
+- [x] Unificar textos en español.
+- [x] Tipografía monoespaciada en logs.
+- [x] Mejoras responsive (min sizes, scroll vertical, scroll horizontal en barra superior).
+- [x] Fondo transparente en modo compacto (ventana pequeña).
+- [x] Restructuración modo expandido (condensar tarjetas, ocultar gráfico de tokens, iconos en header sin scroll).
+- [x] Uniformidad visual: tokens de espaciado, radios y roles tipográficos en `theme.py`; una sola familia (Segoe UI); padding de tarjetas unificado; colores fijos sustituidos por la paleta; iconos corregidos (`fa5s.layer-group`); ejes de gráficas reducidos y con el fondo de las tarjetas.
+- [ ] Validación visual final y documentación de capturas.
