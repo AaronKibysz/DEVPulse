@@ -1,14 +1,21 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
+# Build en modo carpeta: dist/DevPulse/DevPulse.exe (lo usa devpulse-installer.iss).
+# Ejecutar desde la raíz del repositorio con scripts/build_windows.ps1.
+import os
 
-block_cipher = None
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
-datas = collect_data_files("pyqtgraph")
-hiddenimports = collect_submodules("pyqtgraph")
+project_root = SPECPATH
+
+datas = collect_data_files("pyqtgraph") + collect_data_files("qtawesome")
+hiddenimports = collect_submodules(
+    "pyqtgraph",
+    filter=lambda name: ".examples" not in name and ".opengl" not in name,
+)
 
 a = Analysis(
-    ["src/devpulse/main.py"],
-    pathex=["src"],
+    [os.path.join(project_root, "src", "devpulse", "main.py")],
+    pathex=[os.path.join(project_root, "src")],
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
@@ -16,30 +23,32 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=[],
     excludes=[],
-    win_no_prefer_redirects=False,
-    win_private_assemblies=False,
-    cipher=block_cipher,
     noarchive=False,
 )
-pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
     [],
+    exclude_binaries=True,
     name="DevPulse",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
-    upx_exclude=[],
-    runtime_tmpdir=None,
+    upx=False,
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name="DevPulse",
 )

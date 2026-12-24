@@ -1,7 +1,7 @@
 import webbrowser
 
 from PySide6.QtCore import Qt, QTimer, QPropertyAnimation, QEasingCurve, QSize, QPoint
-from PySide6.QtGui import QAction, QIcon, QPainter, QPixmap, QColor, QPalette, QShortcut, QKeySequence, QGuiApplication
+from PySide6.QtGui import QAction, QColor, QPalette, QShortcut, QKeySequence, QGuiApplication
 import pyqtgraph as pg
 import qtawesome as qta
 from PySide6.QtWidgets import (
@@ -38,10 +38,9 @@ from devpulse.ui.charts import (
     context_trend_points,
     context_values,
     sample_from_session,
-    token_bar_values,
 )
 from devpulse.ui.pie_chart import PieChartWidget
-from devpulse.ui.components import ContextProgress, QuotaCard, ContextSummary, MetricCard, SectionHeader
+from devpulse.ui.components import ContextProgress, QuotaCard, ContextSummary, SectionHeader
 from devpulse.ui.context_chart import ContextChart, apply_axis_style
 from devpulse.ui.theme import CARD_MARGINS, COLORS, RADIUS, apply_theme, apply_glow, chart_colors, context_usage_color, text_css
 from devpulse.ui.worker import RefreshWorker
@@ -1095,14 +1094,7 @@ class MainWindow(QWidget):
             data = {}
         self._usage_url = data.get("usageURL") or data.get("usage_url")
         go = data.get("go") or {}
-        rolling = go.get("rolling") or {}
-        weekly = go.get("weekly") or {}
         monthly = go.get("monthly") or {}
-        def remaining(item):
-            pct = item.get("percent")
-            if pct is None:
-                return "n/a"
-            return f"{max(0, 100 - int(pct))}%"
         def reset_text(item):
             ts = item.get("resetsAt") or item.get("resets_at")
             if not ts:
@@ -1126,7 +1118,6 @@ class MainWindow(QWidget):
             self.quota_card.set_status("Not limited")
         else:
             self.quota_card.set_status("Unknown")
-        mr = remaining(monthly)
         self.compact_quota_label.setText("Quota:")
         monthly_pct = monthly.get("percent")
         if monthly_pct is None:
@@ -1207,7 +1198,6 @@ class MainWindow(QWidget):
             self.compact_context_label.setText("n/a")
 
     def _update_context_pie(self, session) -> None:
-        colors = chart_colors(self.config_service.settings)
         used, limit, percentage = context_values(session)
         self.context_pie_view if hasattr(self, "context_pie_view") else None
         # context ring already updated in _update_context_card

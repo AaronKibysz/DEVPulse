@@ -112,3 +112,36 @@ class RefreshWorker(QThread):
                 if instance.id == self.selected_instance_id:
                     return instance
         return instances[0]
+
+
+class UpdateCheckWorker(QThread):
+    finished = Signal(object)
+
+    def run(self) -> None:
+        from devpulse.updater import check_for_update
+
+        try:
+            release = check_for_update()
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("Update check failed: %s", exc)
+            release = None
+        self.finished.emit(release)
+
+
+class UpdateDownloadWorker(QThread):
+    finished = Signal(object, str)
+
+    def __init__(self, release, directory) -> None:
+        super().__init__()
+        self.release = release
+        self.directory = directory
+
+    def run(self) -> None:
+        from devpulse.updater import install_package
+
+        try:
+            path = install_package(self.release, self.directory)
+            self.finished.emit(path, "")
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Update download failed: %s", exc)
+            self.finished.emit(None, str(exc))

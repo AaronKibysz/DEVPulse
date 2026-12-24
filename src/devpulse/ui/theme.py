@@ -1,6 +1,5 @@
 from typing import Dict
 
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont, QPalette
 from PySide6.QtWidgets import QApplication, QWidget, QGraphicsDropShadowEffect
 
@@ -146,7 +145,6 @@ def neon_palette(accent: str) -> QPalette:
 
 
 def chart_colors(settings) -> Dict[str, str]:
-    accent = normalize_accent(getattr(settings, "accent_color", "#A855F7"))
     if getattr(settings, "theme_mode", "neon") == "sober":
         return {
             "background": SOBER_COLORS["bg_card"],

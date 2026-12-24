@@ -3,7 +3,6 @@ import os
 import shutil
 import subprocess
 
-import httpx
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -11,7 +10,6 @@ from devpulse.domain.errors import IntegrationError
 from devpulse.domain.models import ContextMetrics, Instance, Session
 from devpulse.integrations.base import IntegrationProvider
 from devpulse.integrations.opencode.mapper import (
-    calculate_context,
     map_model,
     map_session,
     map_token_usage,

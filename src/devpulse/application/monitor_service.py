@@ -1,7 +1,6 @@
-from typing import List, Optional, Set
+from typing import List, Set
 
 from devpulse.domain.models import ContextMetrics, Instance, Session
-from devpulse.integrations.opencode.client import OpenCodeClient
 from devpulse.integrations.opencode.integration import OpenCodeIntegration
 from devpulse.integrations.opencode.mapper import calculate_context
 

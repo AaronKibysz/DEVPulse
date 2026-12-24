@@ -1,10 +1,9 @@
 from typing import List, Optional, Set
 
-from devpulse.domain.models import ContextMetrics, Instance, Model, Session
+from devpulse.domain.models import ContextMetrics, Instance, Session
 from devpulse.integrations.base import IntegrationProvider
 from devpulse.integrations.opencode.client import OpenCodeClient
 from devpulse.integrations.opencode.mapper import (
-    calculate_context,
     map_model,
     map_session,
     map_token_usage,
@@ -55,12 +54,7 @@ class OpenCodeIntegration(IntegrationProvider):
         return ContextMetrics(source="unavailable")
 
     def get_session_with_context(self, instance: Instance, session_id: str) -> Session:
-        session = self.get_session(instance, session_id)
-        messages_response = self.client.list_messages(session_id)
-        messages = messages_response.get("data", []) if isinstance(messages_response, dict) else []
-        metrics = calculate_context(messages, session.model)
-        # Store metrics temporarily on session is not part of model; return session only.
-        return session
+        return self.get_session(instance, session_id)
 
     def get_usage_limits(self) -> dict:
         try:

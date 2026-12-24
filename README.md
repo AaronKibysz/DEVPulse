@@ -67,6 +67,9 @@ DevPulse busca proporcionar esa visibilidad sin interrumpir el flujo de trabajo 
 - Iconografía con QtAwesome en header y tarjetas.
 - Refinamiento visual (Spec 004): paleta nueva, modo compacto sin superposición, modo extendido restaurado.
 - Pruebas básicas e integración marcada.
+- Gráfico de evolución del contexto con eje temporal real, estadísticas del periodo y tooltip (Spec 010).
+- Empaquetado para Windows (PyInstaller) y script de instalación (Inno Setup).
+- Comprobación de nuevas versiones en GitHub Releases con descarga verificada por SHA-256.
 
 ## Tecnologías seleccionadas
 
@@ -81,45 +84,62 @@ La decisión se documenta en `docs/decisions/ADR-001-stack-python-pyside6.md`.
 
 ## Requisitos del sistema
 
-Pendiente de definir para la primera versión distribuible.
+- Windows (plataforma objetivo).
+- Python 3.11 o superior para ejecutar desde el código fuente (el instalador no lo requiere).
+- OpenCode con API HTTP local o CLI instalada.
 
-Entorno de desarrollo verificado:
-
-- macOS 12.7.6.
-- Python 3.13.9.
-- OpenCode 2.1.2.
-
-La plataforma objetivo inicial es Windows.
+Entornos verificados: Windows con Python 3.12 (pruebas y build de PyInstaller) y OpenCode 2.1.2 en el entorno de desarrollo original (macOS 12.7.6, Python 3.13.9).
 
 ## Instalación
+
+Requisitos: Windows y Python 3.11 o superior (verificado con Python 3.12).
 
 ### Desde el código fuente (desarrollo)
 
 ```powershell
-# Clonar el repositorio
 git clone https://github.com/AaronKibysz/DEVPulse.git
 cd DEVPulse
-
-# Crear entorno virtual e instalar dependencias
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .
-
-# Ejecutar
 .\scripts\run_devpulse.ps1
 ```
 
-### Desde el instalador de Windows (release)
+`run_devpulse.ps1` lanza la aplicación con `pythonw`, sin ventana de consola.
 
-1. Descargue el último release desde [GitHub Releases](https://github.com/AaronKibysz/DEVPulse/releases).
-2. Ejecute el instalador `.exe` o extraiga el ZIP y ejecute `DevPulse.exe`.
-3. La aplicación se instalará en `%LOCALAPPDATA%\Programs\DevPulse` (o `%USERPROFILE%\DevPulse` sin privilegios de administrador).
+### Instalador de Windows (release)
 
-### Actualización automática
+1. Descargue `DevPulse-Setup-<versión>.exe` desde [GitHub Releases](https://github.com/AaronKibysz/DEVPulse/releases).
+2. Ejecútelo. Por defecto se instala por usuario en `%LOCALAPPDATA%\Programs\DevPulse`, sin privilegios de administrador.
+3. También hay un ZIP portable (`DevPulse-<versión>-portable.zip`) que no requiere instalación.
 
-Al iniciar, DevPulse consulta GitHub Releases y, si hay una versión nueva, muestra un aviso con un enlace a la página de descargas. El usuario decide cuándo actualizar; no se realizan cambios silenciosos.
+### Generar el instalador localmente
 
-Para publicar una nueva versión, cree un tag anotado (ej. `git tag v0.2.0` y `git push --tags`). GitHub Actions construirá automáticamente el instalador y publicará el release.
+Requiere Inno Setup 6 instalado.
+
+```powershell
+pip install pyinstaller
+.\scripts\build_windows.ps1
+```
+
+Genera `dist\DevPulse\DevPulse.exe` y, si Inno Setup está disponible, `dist\installer\DevPulse-Setup-<versión>.exe`.
+
+### Actualización
+
+Al iniciar, DevPulse consulta la última release de GitHub (en segundo plano, sin bloquear la ventana). Si hay una versión más reciente, pregunta si desea actualizar:
+
+- **Actualizar ahora:** descarga el instalador, comprueba su SHA-256 contra `SHA256SUMS.txt` de la release y, solo si coincide, lo ejecuta y cierra DevPulse. El instalador usa el mismo `AppId`, así que actualiza la instalación existente.
+- **Más tarde:** no hace nada; volverá a preguntar en el próximo inicio.
+
+Si la release no incluye instalador o checksums verificables, se abre la página de releases en el navegador. Nada se instala sin confirmación.
+
+### Publicar una versión
+
+1. Cambie `__version__` en `src/devpulse/version.py` (fuente única de la versión).
+2. Suba los cambios a `main` y cree un tag que coincida exactamente: `git tag v1.0.0` y `git push origin v1.0.0`.
+3. El workflow `.github/workflows/release.yml` comprueba que el tag coincide con la versión, ejecuta las pruebas, construye el ejecutable y el instalador, genera `SHA256SUMS.txt` y publica la release.
+
+Si el tag no coincide con `version.py`, el workflow falla antes de publicar nada.
 
 ## Ejecución de pruebas
 
@@ -145,15 +165,15 @@ La configuración de OpenCode se detecta automáticamente cuando es posible; si 
 
 ## Comandos de desarrollo
 
-Pendiente de verificar. Se documentarán cuando exista el proyecto ejecutable.
+Instalación en modo desarrollo: `pip install -e .`. Build del ejecutable: `.\scripts\build_windows.ps1`. Verificados: `pip install -e .`, `python -m pytest` y el build de PyInstaller en Windows con Python 3.12.
 
 ## Ejecución de pruebas
 
-Verificado parcialmente. Ejecutar `pytest` desde la raíz del repositorio. Resultado actual: 82 pruebas pasando y 1 omitida.
+Ejecutar `python -m pytest` desde la raíz del repositorio. Resultado verificado en Python 3.12: 112 pruebas pasando y 1 omitida (la omitida requiere una instancia real de OpenCode).
 
 ## Compilación del instalador
 
-Pendiente. Se evaluará PyInstaller junto con un instalador para Windows.
+PyInstaller genera `dist\DevPulse\DevPulse.exe` (verificado). El instalador Inno Setup (`devpulse-installer.iss`) está escrito pero aún no se ha compilado localmente: requiere Inno Setup 6 instalado. Se compila automáticamente en el workflow de release.
 
 ## Estructura del proyecto
 

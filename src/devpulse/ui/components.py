@@ -1,8 +1,8 @@
 from PySide6.QtCore import Qt, QRectF, QPropertyAnimation, QEasingCurve
-from PySide6.QtGui import QPainter, QColor, QFont, QPen, QBrush, QLinearGradient, QConicalGradient
+from PySide6.QtGui import QPainter, QColor, QFont, QPen
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QProgressBar
 
-from devpulse.ui.theme import CARD_MARGINS, COLORS, get_color, text_css
+from devpulse.ui.theme import CARD_MARGINS, COLORS, text_css
 
 
 class SectionHeader(QWidget):

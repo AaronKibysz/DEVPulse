@@ -3,7 +3,6 @@ import os
 from pathlib import Path
 from typing import Optional, Tuple
 
-from devpulse.domain.errors import IntegrationError
 from devpulse.integrations.opencode.client import OpenCodeClient
 
 

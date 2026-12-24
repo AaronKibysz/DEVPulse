@@ -1,5 +1,4 @@
 import logging
-from pathlib import Path
 
 from devpulse.config.settings import default_settings_path
 from devpulse.privacy import SecretRedactionFilter, secure_file_permissions

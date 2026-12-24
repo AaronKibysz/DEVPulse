@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 from devpulse.config.opencode_config import detect_opencode_config

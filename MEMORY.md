@@ -9,7 +9,7 @@
 - Sin cuentas, nube ni sincronización en v1.
 
 ## Estado actual
-Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en curso, Spec 007 disposición bento grid implementada en el panel expandido y en el compacto, Spec 008 paleta sobria gris azulado, beige y azul implementada, Spec 009 refinamiento visual de la cuadrícula y barra superior implementada). Rediseño visual Dark Premium + Neon Accents: paleta centralizada actualizada, QSS reorganizado por secciones, fondos de QLabel corregidos, componentes pulidos, indicador compacto convertido a anillo, botones con variantes y estados, dashboard reestructurado con visión general de cuatro indicadores, analítica temporal con vistas Contexto/Tokens/Actividad, información de sesión ampliada, historial global, diagnóstico con procedencia, recomendaciones como bloques con severidad, textos unificados en español. Gráfico de evolución con eje temporal real, estadísticas del periodo, tooltip, estado vacío y anillo con umbrales 70 % / 85 % (Spec 010). 69 pruebas pasando, 1 omitida.
+Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en curso, Spec 007 disposición bento grid implementada en el panel expandido y en el compacto, Spec 008 paleta sobria gris azulado, beige y azul implementada, Spec 009 refinamiento visual de la cuadrícula y barra superior implementada). Rediseño visual Dark Premium + Neon Accents: paleta centralizada actualizada, QSS reorganizado por secciones, fondos de QLabel corregidos, componentes pulidos, indicador compacto convertido a anillo, botones con variantes y estados, dashboard reestructurado con visión general de cuatro indicadores, analítica temporal con vistas Contexto/Tokens/Actividad, información de sesión ampliada, historial global, diagnóstico con procedencia, recomendaciones como bloques con severidad, textos unificados en español. Gráfico de evolución con eje temporal real, estadísticas del periodo, tooltip, estado vacío y anillo con umbrales 70 % / 85 % (Spec 010). Versión 1.0.0 preparada: empaquetado PyInstaller en modo carpeta, instalador Inno Setup, actualización verificada por SHA-256. 112 pruebas pasando, 1 omitida (Python 3.12).
 
 ## Logros verificados
 - Entorno inspeccionado.
@@ -30,10 +30,10 @@ Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en
 - Contexto en modo CLI: export corregido a `session export`, resolución de límites de modelo vía `opencode api`, cálculo de porcentaje cuando es posible.
 
 ## Próximos pasos
-1. Validar la integración real en Windows.
-2. Probar modo compacto/expandido y bandeja del sistema.
-3. Empaquetado con PyInstaller y script de Inno Setup (`devpulse-installer.iss`).
-4. Autoactualización desde GitHub Releases (`src/devpulse/updater.py`, `.github/workflows/release.yml`).
+1. Compilar `devpulse-installer.iss` con Inno Setup 6 y probar instalar, actualizar y desinstalar.
+2. Publicar el tag `v1.0.0` (solo tras confirmación) y comprobar el workflow de release.
+3. Validar la integración real con OpenCode en Windows y el modo compacto/expandido con datos reales.
+4. Decidir la licencia antes de publicar el repositorio como release público.
 5. Diseñar mecanismo seguro para credenciales de OpenCode Console.
 6. Investigar cuota restante/reset (API o consola web).
 
@@ -50,7 +50,7 @@ Fase 2 en progreso (Spec 005 aprobada, Spec 006 aprobada e implementación P1 en
 - Detección de múltiples instancias no verificada.
 
 ## Última actualización
-2026-12-24: Spec 010 implementada (gráfico de evolución con eje temporal real, umbrales 70 % / 85 %, coste "No disponible", 14 pruebas nuevas). Total: 82 passed, 1 skipped. Se agregó versión centralizada (`src/devpulse/version.py`), módulo de autoactualización desde GitHub (`src/devpulse/updater.py`), workflow de GitHub Actions para releases automáticos (`.github/workflows/release.yml`), script de Inno Setup (`devpulse-installer.iss`), y se corrigió `scripts/run_devpulse.ps1` (path hardcodeado).
+2026-12-24: Spec 010 implementada (gráfico de evolución con eje temporal real, umbrales 70 % / 85 %, coste "No disponible", 14 pruebas nuevas). Revisión para 1.0.0: `pyproject.toml` roto (versión dinámica mal declarada, `pip install -e .` fallaba) corregido; `devpulse-installer.iss` con directivas inválidas y AppId mal escapado reescrito con GUID real; spec de PyInstaller en modo carpeta y con datos de QtAwesome; `build_windows.ps1` ya no aborta por el stderr de PyInstaller; workflow de release comprueba que el tag coincide con `version.py`, ejecuta pruebas y publica `SHA256SUMS.txt`; el chequeo de actualizaciones deja de bloquear la ventana y verifica el instalador antes de ejecutarlo. Pruebas nuevas: `test_packaging.py`, `test_window_controls.py`, y ampliación de `test_updater.py`.
 
 ## Rediseño integral (Etapa 1-2 parcial)
 

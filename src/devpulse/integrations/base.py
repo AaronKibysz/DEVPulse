@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import List, Optional, Set
+from typing import List, Set
 
-from devpulse.domain.models import Instance, Session, Model, ContextMetrics
+from devpulse.domain.models import Instance, Session, ContextMetrics
 
 
 class IntegrationProvider(ABC):

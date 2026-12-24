@@ -71,7 +71,7 @@ Los comandos reales de instalación, desarrollo, pruebas y compilación se docum
 
 No registrar comandos como verificados hasta haberlos ejecutado.
 
-Comando verificado: `python -m pytest` (82 pruebas pasando, 1 omitida).
+Comando verificado: `python -m pytest` (112 pruebas pasando, 1 omitida), con Python 3.12 en Windows.
 
 ## Al terminar cualquier tarea
 

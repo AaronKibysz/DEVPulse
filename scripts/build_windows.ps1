@@ -1,19 +1,38 @@
-# Build DevPulse for Windows with PyInstaller.
-# Run from the repository root after installing dependencies.
+# Construye DevPulse para Windows: ejecutable en modo carpeta y, si está instalado Inno Setup, el instalador.
+# Ejecutar desde la raíz del repositorio con el entorno virtual activado.
+
 if (-not (Get-Command pyinstaller -ErrorAction SilentlyContinue)) {
-    Write-Error "PyInstaller is not installed. Run: pip install pyinstaller"
+    Write-Error "PyInstaller no está instalado. Ejecute: pip install pyinstaller"
     exit 1
 }
 
-# Ensure dist is clean
-if (Test-Path "dist") { Remove-Item -Recurse -Force dist }
-if (Test-Path "build") { Remove-Item -Recurse -Force build }
+$versionLine = Select-String -Path "src\devpulse\version.py" -Pattern '__version__\s*=\s*"([^"]+)"'
+$version = $versionLine.Matches[0].Groups[1].Value
+Write-Host "Versión: $version"
+
+foreach ($folder in @("dist", "build")) {
+    if (Test-Path $folder) { Remove-Item -Recurse -Force $folder }
+}
 
 pyinstaller --clean --noconfirm devpulse.spec
-if ($?) {
-    Write-Host "Build completed. Output: dist\DevPulse"
-    Write-Host "To create an installer, compile devpulse-installer.iss with Inno Setup."
-} else {
-    Write-Error "Build failed."
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path "dist\DevPulse\DevPulse.exe")) {
+    Write-Error "El build no generó dist\DevPulse\DevPulse.exe"
     exit 1
+}
+Write-Host "Build completado: dist\DevPulse\DevPulse.exe"
+
+$iscc = @(
+    "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+    "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+
+if ($iscc) {
+    & $iscc "/DMyAppVersion=$version" "devpulse-installer.iss"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error "Falló la compilación del instalador."
+        exit 1
+    }
+    Write-Host "Instalador: dist\installer\DevPulse-Setup-$version.exe"
+} else {
+    Write-Host "Inno Setup 6 no encontrado: se omite el instalador. Instale Inno Setup 6 para generarlo."
 }

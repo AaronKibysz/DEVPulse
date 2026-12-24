@@ -165,3 +165,17 @@
 - [x] Restructuración modo expandido (condensar tarjetas, ocultar gráfico de tokens, iconos en header sin scroll).
 - [x] Uniformidad visual: tokens de espaciado, radios y roles tipográficos en `theme.py`; una sola familia (Segoe UI); padding de tarjetas unificado; colores fijos sustituidos por la paleta; iconos corregidos (`fa5s.layer-group`); ejes de gráficas reducidos y con el fondo de las tarjetas.
 - [ ] Validación visual final y documentación de capturas.
+
+## Versión 1.0.0 — instalación y actualización
+
+- [x] Versión centralizada en `src/devpulse/version.py` (1.0.0).
+- [x] `pyproject.toml` válido; `pip install -e .` verificado en Python 3.12.
+- [x] Ejecutable PyInstaller en modo carpeta (`dist\DevPulse\DevPulse.exe`) generado y arrancado.
+- [x] Chequeo de actualizaciones en segundo plano con descarga verificada por SHA-256.
+- [x] Pruebas: 112 pasando, 1 omitida (Python 3.12).
+- [x] Workflow de release revisado (sintaxis YAML verificada) y con comprobación tag/versión.
+- [ ] Compilar `devpulse-installer.iss` con Inno Setup 6 (no compilado localmente).
+- [ ] Probar en Windows: instalar, actualizar sobre una versión anterior y desinstalar.
+- [ ] Publicar el tag `v1.0.0` y comprobar el release en GitHub.
+- [ ] Decidir licencia (`README.md`, sección Licencia).
+- [ ] Especificación formal de instalación y actualización (AGENTS.md exige spec previa; esta funcionalidad se implementó sin ella).

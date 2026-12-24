@@ -6,8 +6,8 @@ from devpulse.ui.components import (
     MetricCard,
     SectionHeader,
 )
-from devpulse.ui.theme import COLORS, chart_colors, apply_theme, apply_glow
-from devpulse.ui.charts import context_trend_points, context_values, token_bar_values
+from devpulse.ui.theme import COLORS
+from devpulse.ui.charts import context_values
 from devpulse.ui.context_chart import ContextChart
 from devpulse.ui.pie_chart import PieChartWidget
 
