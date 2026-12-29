@@ -63,11 +63,33 @@ class OpenCodeCliIntegration(IntegrationProvider):
         return json.loads(output[start:])
 
     def _list_raw_sessions(self) -> List[Dict[str, Any]]:
+        try:
+            output = self._run(["api", "GET", f"/api/session?limit={self.max_sessions}"])
+            payload = self._json_from_output(output)
+            items = payload.get("data") if isinstance(payload, dict) else None
+            if isinstance(items, list):
+                normalized = [self._normalize_session(item) for item in items if isinstance(item, dict)]
+                return sorted(normalized, key=lambda item: item.get("updated", 0), reverse=True)[: self.max_sessions]
+        except IntegrationError:
+            pass
         output = self._run(["session", "list", "--format", "json"])
         data = self._json_from_output(output)
         if not isinstance(data, list):
             raise IntegrationError("Unexpected OpenCode session list")
         return sorted(data, key=lambda item: item.get("updated", 0), reverse=True)[: self.max_sessions]
+
+    @staticmethod
+    def _normalize_session(item: Dict[str, Any]) -> Dict[str, Any]:
+        time_info = item.get("time") or {}
+        location = item.get("location") or {}
+        return {
+            "id": item.get("id"),
+            "title": item.get("title"),
+            "updated": time_info.get("updated", 0) or 0,
+            "created": time_info.get("created"),
+            "projectId": item.get("projectID"),
+            "directory": location.get("directory"),
+        }
 
     def _export(self, session_id: str, updated_at: int) -> Dict[str, Any]:
         cache_key = (session_id, updated_at)
@@ -129,8 +151,6 @@ class OpenCodeCliIntegration(IntegrationProvider):
         for item in self._list_raw_sessions():
             session_id = str(item.get("id", ""))
             if not session_id:
-                continue
-            if item.get("directory") and item.get("directory") != self.working_directory:
                 continue
             try:
                 data = self._export(session_id, int(item.get("updated", 0) or 0))

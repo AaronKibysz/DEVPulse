@@ -169,7 +169,7 @@ Instalación en modo desarrollo: `pip install -e .`. Build del ejecutable: `.\sc
 
 ## Ejecución de pruebas
 
-Ejecutar `python -m pytest` desde la raíz del repositorio. Resultado verificado en Python 3.12: 113 pruebas pasando y 1 omitida (la omitida requiere una instancia real de OpenCode).
+Ejecutar `python -m pytest` desde la raíz del repositorio. Resultado verificado en Python 3.12: 115 pruebas pasando y 1 omitida (la omitida requiere una instancia real de OpenCode).
 
 ## Compilación del instalador
 
